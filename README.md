@@ -90,14 +90,11 @@ Following the [Token Lists specification](https://github.com/Uniswap/token-lists
 | Base | 8453 |
 | Fantom | 250 |
 | Gnosis | 100 |
-| Mantle | 5000 |
 | Ink | 57073 |
 | Lisk | 1135 |
 | Sonic | 146 |
 | Etherlink | 42793 |
-| HyperEVM | 999 |
 | Tron | 728126428 |
 | XLayer | 196 |
-| Optimism | 10 |
 | Monad | 143 |
 

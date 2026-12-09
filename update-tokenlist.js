@@ -78,8 +78,8 @@ function transformAssetsToTokens(assets) {
   return tokens;
 }
 
-// The Uniswap token-lists schema caps a list at 10,000 tokens. CowSwap is
-// deciding how to handle the cap; until then, new entries beyond it are deferred.
+// The Uniswap token-lists schema caps a list at 10,000 tokens. If the list
+// grows past it, new entries beyond the cap are deferred rather than failing.
 const MAX_TOKENS = 10000;
 
 /**
@@ -195,8 +195,6 @@ function isValidTokenList(tokenList) {
 
 const CHAIN_IDS = {
   Ink: 57073,
-  HyperEVM: 999,
-  Mantle: 5000,
   Tron: 728126428,
   Sonic: 146,
   Etherlink: 42793,
@@ -210,13 +208,20 @@ const CHAIN_IDS = {
   Polygon: 137,
   Ethereum: 1,
   XLayer: 196,
-  Optimism: 10,
   Monad: 143
+};
+
+// Not listed because CowSwap does not support them; kept only so their old
+// entries are still named in logs and the changelog
+const DROPPED_CHAIN_IDS = {
+  HyperEVM: 999,
+  Mantle: 5000,
+  Optimism: 10
 };
 
 // Reverse lookup: chainId -> network name
 const CHAIN_NAMES = Object.fromEntries(
-  Object.entries(CHAIN_IDS).map(([name, id]) => [id, name])
+  Object.entries({ ...CHAIN_IDS, ...DROPPED_CHAIN_IDS }).map(([name, id]) => [id, name])
 );
 
 /**
